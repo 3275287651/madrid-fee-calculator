@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>马德里商标费用计算器｜新申请、后期指定、续展官费</title>
+<meta name="description" content="按国家知识产权局与 WIPO 官方收费口径，计算马德里商标国际注册的基础注册费、补充/附加注册费、单独规费、续展与宽展期费用，并折算人民币。">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body id="top">
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">
+      <span class="seal">马</span>
+      <span><strong>马德里费用计算器</strong><small>MADRID SYSTEM FEE CALCULATOR</small></span>
+    </a>
+    <nav>
+      <a href="#calc">计算</a>
+      <a href="#rules">口径</a>
+      <a href="#sources">来源</a>
+      <a href="#diff">差异</a>
+      <a href="#faq">问答</a>
+    </nav>
+    <span class="ver">数据版本 2026-12-13</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="kicker">国家知识产权局 · WIPO 官方收费口径</p>
+    <h1>算清一件马德里商标<br>要花多少<em>瑞郎</em></h1>
+    <p class="lede">覆盖新申请、后期指定与续展；按尼斯类别数、指定缔约方逐项计费，并折算人民币。每一笔费用都能追溯到官方费率、生效日期与来源链接。</p>
+    <div class="stat-row">
+      <div class="stat"><b>653 / 903</b><span>基础注册费（黑白 / 彩色，CHF）</span></div>
+      <div class="stat"><b>100</b><span>每增一类附加费 · 每方补充费</span></div>
+      <div class="stat"><b>10 年</b><span>保护期；续展 653 CHF 起</span></div>
+    </div>
+  </section>
+
+  <section class="calc-wrap wrap" id="calc">
+    <div class="calc-grid">
+
+      <!-- 输入 -->
+      <div class="panel form-panel">
+        <section class="step">
+          <div class="step-head">
+            <span class="step-num">01</span>
+            <h2>业务类型</h2>
+            <p>不同业务的计费结构不同</p>
+          </div>
+          <div class="type-grid" role="group" aria-label="业务类型">
+            <button type="button" class="type-card is-active" data-type="new">
+              <span class="ico">＋</span>
+              <b>新申请</b>
+              <small>基础费 653 / 903</small>
+            </button>
+            <button type="button" class="type-card" data-type="subsequent">
+              <span class="ico">↗</span>
+              <b>后期指定</b>
+              <small>基础费 300</small>
+            </button>
+            <button type="button" class="type-card" data-type="renewal">
+              <span class="ico">↻</span>
+              <b>续展</b>
+              <small>基础费 653 / 10 年</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="step" id="colorStep">
+          <div class="step-head">
+            <span class="step-num">02</span>
+            <h2>图样与类别</h2>
+            <p>官费只按尼斯“类”计，不按商品项计</p>
+          </div>
+          <div class="color-grid" role="group" aria-label="商标图样">
+            <button type="button" class="color-card is-active" data-color="bw">
+              <span class="swatch bw"></span>
+              <span><b>黑白图样</b><small>基础注册费 653 CHF</small></span>
+            </button>
+            <button type="button" class="color-card" data-color="color">
+              <span class="swatch color"></span>
+              <span><b>彩色图样</b><small>基础注册费 903 CHF</small></span>
+            </button>
+          </div>
+          <p class="class-note" id="colorNote" hidden>续展与后期指定不区分图样颜色，基础注册费分别为 653 / 300 CHF。</p>
+          <div class="class-row">
+            <div class="stepper">
+              <button type="button" id="classMinus" aria-label="减少类别">−</button>
+              <input type="number" id="classInput" value="3" min="1" max="45" inputmode="numeric" aria-label="类别数">
+              <button type="button" id="classPlus" aria-label="增加类别">＋</button>
+            </div>
+            <span class="muted" style="font-size:12px">个尼斯类别</span>
+            <button type="button" class="quick-class" data-n="1">1 类</button>
+            <button type="button" class="quick-class" data-n="3">3 类</button>
+            <button type="button" class="quick-class" data-n="5">5 类</button>
+            <button type="button" class="quick-class" data-n="10">10 类</button>
+            <p class="class-note">前 3 类不产生附加费；第 4 类起，每类 100 CHF（仅当指定了按补充费计费的缔约方）。中国国内“每类 10 个商品、超项加收”的规则不适用于马德里官费。</p>
+          </div>
+        </section>
+
+        <section class="step">
+          <div class="step-head">
+            <span class="step-num">03</span>
+            <h2>指定缔约方</h2>
+            <p>补充费按方计，单独规费按方内类别结构计</p>
+          </div>
+          <div class="cp-toolbar">
+            <label class="search">
+              <input type="search" id="cpSearch" placeholder="搜索国家 / 地区 / 代码，如 美国、EU、非洲" autocomplete="off">
+            </label>
+            <div class="presets">
+              <button type="button" class="preset" data-preset="US,EU,GB,JP,KR">美欧英日韩</button>
+              <button type="button" class="preset" data-preset="US,EU,GB">美欧英</button>
+              <button type="button" class="preset" data-preset="JP,KR,SG">日韩新</button>
+            </div>
+          </div>
+          <div class="region-pills" id="regionPills"></div>
+          <div class="cp-list" id="cpList"></div>
+          <div class="selected-line" id="selectedLine"></div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button type="button" class="ghost-btn" id="selectVisibleBtn">全选当前筛选</button>
+            <button type="button" class="ghost-btn" id="clearBtn">清空已选</button>
+          </div>
+        </section>
+
+        <section class="step" id="graceStep" hidden>
+          <div class="step-head">
+            <span class="step-num">04</span>
+            <h2>宽展期</h2>
+            <p>逾期续展的 6 个月补救期</p>
+          </div>
+          <div class="switch-row">
+            <div>
+              <p>在宽展期内办理续展</p>
+              <small>加收基础费的 50%，即 326.5 CHF；部分缔约方单独规费也更高</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="graceToggle">
+              <i></i>
+            </label>
+          </div>
+          <p class="grace-hint" id="graceHint">未启用：按正常续展费率计算。</p>
+        </section>
+
+        <section class="step">
+          <div class="step-head">
+            <span class="step-num">05</span>
+            <h2>汇率</h2>
+            <p>仅用于人民币参考金额</p>
+          </div>
+          <div class="rate-row">
+            <div class="rate-field">
+              <span>1 CHF = ¥</span>
+              <input type="number" id="rateInput" step="0.0001" min="0.01" max="30" inputmode="decimal" aria-label="瑞士法郎兑人民币汇率">
+            </div>
+            <button type="button" class="ghost-btn" id="rateReset">恢复默认</button>
+          </div>
+          <p class="rate-meta">默认值 <b>7.7756</b>，来自中国银行外汇牌价 <b>2026-12-13</b> 的瑞士法郎卖出价（777.56 元 / 100 CHF）。商标局规定按<b>收文日中国银行零点卖出价</b>折算，实际缴费金额以《缴费通知书》为准。</p>
+        </section>
+      </div>
+
+      <!-- 结果 -->
+      <aside class="panel result-panel" id="resultPanel" aria-live="polite">
+        <div class="result-head">
+          <span>官方规费合计</span>
+          <b id="contextLine">新申请 · 黑白 · 3 类 · 2 方</b>
+        </div>
+        <div class="total-row">
+          <span class="total-cur">CHF</span>
+          <span class="total" id="totalChf">0</span>
+        </div>
+        <div class="rmb">约 <span id="totalCny">0</span> 元 <small id="rateEcho">1 CHF = ¥7.7756</small></div>
+        <p class="result-hint" id="resultHint">正在计算…</p>
+
+        <div class="stack" id="stackBar"></div>
+        <ul class="legend">
+          <li><i style="background:#c19a56"></i>基础注册费</li>
+          <li><i style="background:#6d9a83"></i>补充注册费</li>
+          <li><i style="background:#6d8ea9"></i>附加注册费</li>
+          <li><i style="background:#c46352"></i>单独规费</li>
+          <li><i style="background:#a3937b"></i>宽展期附加费</li>
+        </ul>
+
+        <div class="lines" id="breakdown"></div>
+
+        <div class="marginal-row">
+          <span>当前方案每增加 1 类</span>
+          <b id="marginal">+ 0 CHF</b>
+        </div>
+
+        <details class="cp-detail">
+          <summary>按缔约方查看明细 <span>（<span id="cpCount">0</span> 方）</span></summary>
+          <div class="cp-detail-body" id="cpDetail"></div>
+        </details>
+
+        <div class="result-foot">
+          <span>官费合计 · 不含代理服务费</span>
+          <span>CHF</span>
+        </div>
+        <button type="button" class="copy-btn" id="copyBtn">复制费用摘要</button>
+      </aside>
+    </div>
+
+    <div class="after-calc">
+      <div class="insight">
+        <h3>本次计算说明</h3>
+        <ul id="notes"></ul>
+      </div>
+      <div class="chart-card">
+        <h3>类别数—官费曲线</h3>
+        <p id="chartCaption">1–10 类的官费变化（CHF）</p>
+        <div class="class-chart" id="classChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <a class="mobile-summary" href="#resultPanel" aria-label="查看费用明细">
+    <span>官费合计 <b id="mobileTotal">CHF 0</b></span>
+    <span class="ms-link">查看明细 ↑</span>
+  </a>
+
+  <!-- 口径 -->
+  <section class="section wrap" id="rules">
+    <div class="section-head">
+      <h2>计费口径</h2>
+      <p>先看结构，再看金额：马德里官费只有五块</p>
+    </div>
+    <div class="rule-grid">
+      <div class="rule-card">
+        <span class="r-tag">01 · BASIC</span>
+        <h3>基础注册费</h3>
+        <p>新申请：黑白 653、彩色 903 CHF；后期指定 300 CHF；续展 653 CHF（不区分图样）。每件申请只收一次。</p>
+      </div>
+      <div class="rule-card">
+        <span class="r-tag">02 · COMPLEMENTARY</span>
+        <h3>补充注册费</h3>
+        <p>按“指定缔约方”计，100 CHF / 方。只在按补充费计费的缔约方上收取；声明单独规费的缔约方不计补充费。</p>
+      </div>
+      <div class="rule-card">
+        <span class="r-tag">03 · SUPPLEMENTARY</span>
+        <h3>附加注册费</h3>
+        <p>类别超过 3 类时，每超 1 类 100 CHF。按件只收一次，不按缔约方重复；后期指定不收取。</p>
+      </div>
+      <div class="rule-card">
+        <span class="r-tag">04 · INDIVIDUAL</span>
+        <h3>单独规费</h3>
+        <p>部分缔约方以单独规费替代补充费与附加费。金额与类别结构由该方确定，续展、宽展期金额可能不同。</p>
+      </div>
+      <div class="rule-card">
+        <span class="r-tag">05 · RENEWAL</span>
+        <h3>续展与宽展期</h3>
+        <p>每 10 年续展一次，基础费 653 CHF。逾期可在 6 个月宽展期内办理，加收基础费的 50%，即 326.5 CHF。</p>
+      </div>
+      <div class="rule-card">
+        <span class="r-tag">06 · EXCHANGE</span>
+        <h3>人民币折算</h3>
+        <p>官费以瑞士法郎计。通过商标局办理时，按其《缴费通知书》以人民币缴纳，折算规则为收文日中国银行零点卖出价。</p>
+      </div>
+    </div>
+
+    <div class="formula">
+      <b>合计（CHF）</b> ＝ 基础注册费 ＋ 补充注册费（100 × 补充费缔约方数）＋ 附加注册费〔100 ×（类别数 − 3），如适用〕＋ Σ 各缔约方单独规费 ＋ 宽展期附加费（326.5，如适用）
+      <small>人民币参考金额 ＝ 合计 × 汇率。后期指定不收取附加注册费；全部指定方均为单独规费缔约方时，也不产生附加注册费。</small>
+    </div>
+
+    <div class="diff-note" style="margin-top:16px">
+      <div>
+        <h3>为什么瑞士、意大利只按 100 瑞郎计？</h3>
+        <p>WIPO 单独规费表确实列有瑞士（400 CHF 起）、意大利（85 CHF 起）等金额，但这些国家与中国同为《马德里协定》和《马德里议定书》缔约方。依议定书第 9 条之六，单独规费声明在两者之间不产生效力，改按补充费 100 CHF / 方计。本站按中国原属局的这一口径计算。</p>
+      </div>
+      <div>
+        <h3>为什么单独规费国家越多，超 3 类反而不加钱？</h3>
+        <p>附加注册费只在指定了“按补充费计费”的缔约方时才产生。若全部指定方都按单独规费计费，WIPO 费用表第 2.2 项的附加费条件不成立，第 4 类起不再加收 100 CHF；但单独规费本身仍可能按类递增。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 来源 -->
+  <section class="section wrap" id="sources">
+    <div class="section-head">
+      <h2>官方来源与生效时间</h2>
+      <p>所有费率均可回溯；数据截至 2026-12-13</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr><th>费用 / 规则</th><th>数值或说明</th><th>官方来源</th><th>生效 / 更新</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>基础注册费</b></td>
+            <td class="num">653（黑白）/ 903（彩色）CHF</td>
+            <td><a href="https://www.wipo.int/en/web/madrid-system/fees/sched" target="_blank" rel="noopener">WIPO《马德里议定书费用表》</a></td>
+            <td>2023-02-01 起施行</td>
+          </tr>
+          <tr>
+            <td><b>补充注册费 / 附加注册费</b></td>
+            <td>100 CHF / 方；超 3 类 100 CHF / 类</td>
+            <td><a href="https://www.wipo.int/zh/web/madrid-system/how_to/file/fees" target="_blank" rel="noopener">WIPO 中文规费说明</a></td>
+            <td>与费用表同步</td>
+          </tr>
+          <tr>
+            <td><b>单独规费（新申请 / 续展）</b></td>
+            <td>按缔约方逐项列示，续展金额单列</td>
+            <td><a href="https://www.wipo.int/en/web/madrid-system/fees/ind_taxes" target="_blank" rel="noopener">WIPO Individual Fees</a></td>
+            <td>2026-12-05 更新</td>
+          </tr>
+          <tr>
+            <td><b>中国原属局适用名单</b></td>
+            <td>60 个按单独规费计费的缔约方（中国口径）</td>
+            <td><a href="https://sbj.cnipa.gov.cn/gjzn/2026/0830/53727.html" target="_blank" rel="noopener">商标局《指定收取单独规费国家的收费标准》</a></td>
+            <td>2026-10-17 起</td>
+          </tr>
+          <tr>
+            <td><b>新申请 / 后期指定 / 续展规则</b></td>
+            <td>后期指定 300；续展 653；宽展费 326.5</td>
+            <td><a href="https://sbj.cnipa.gov.cn/gjzn/2026/0830/53718.html" target="_blank" rel="noopener">商标局《马德里商标国际注册申请收费标准》</a></td>
+            <td>2019-08-29 发布</td>
+          </tr>
+          <tr>
+            <td><b>原属局手续费</b></td>
+            <td>自 2011-02-01 起停止收取</td>
+            <td><a href="https://sbj.cnipa.gov.cn/sbj/tzgg/201104/t20110406_21459.html" target="_blank" rel="noopener">商标局《关于停止收取马德里商标国际注册相关手续费的通知》</a></td>
+            <td>2011-02-01 起</td>
+          </tr>
+          <tr>
+            <td><b>两约关系（第 9 条之六）</b></td>
+            <td>单独规费声明在双约国之间不产生效力</td>
+            <td><a href="https://www.wipo.int/wipolex/en/text/384637" target="_blank" rel="noopener">《马德里议定书》第九条之六</a></td>
+            <td>现行文本</td>
+          </tr>
+          <tr>
+            <td><b>瑞郎兑人民币汇率</b></td>
+            <td>1 CHF = 7.7756 CNY（卖出价 777.56 / 100 CHF）</td>
+            <td><a href="https://www.boc.cn/sourcedb/whpj/" target="_blank" rel="noopener">中国银行外汇牌价</a></td>
+            <td>2026-12-13 10:30</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rate-meta" style="margin-top:12px">注：核心计费规则（基础费、补充 / 附加费、后期指定、续展、宽展费、汇率折算）以商标局《马德里商标国际注册申请收费标准》为准；单独规费“哪些缔约方适用”以商标局 2026-10-17 版名单为准，金额用 WIPO 最新表校正。WIPO 费用表标注“as in force on February 1, 2023”；单独规费表最后更新于 2026-12-05。商标局名单中个别金额（如印尼、叙利亚）尚未同步 WIPO 最新调整，本站采用 WIPO 最新值并逐项标注。</p>
+  </section>
+
+  <!-- 差异 -->
+  <section class="section wrap" id="diff">
+    <div class="section-head">
+      <h2>与同类网站 / 常见报价的差异</h2>
+      <p>官网口径优先；不一致处逐条说明</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr><th>事项</th><th>常见做法或同类站点</th><th>本站处理</th><th>依据</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>补充费 / 附加费名称</b></td>
+            <td>部分中文文章把“按方 100”和“超 3 类 100”写反</td>
+            <td>按方 100 为<b>补充注册费</b>；超 3 类 100 为<b>附加注册费</b></td>
+            <td>WIPO 中文规费页、商标局收费标准</td>
+          </tr>
+          <tr>
+            <td><b>瑞士、意大利、保加利亚、越南等</b></td>
+            <td>直接套用 WIPO 单独规费表（瑞士 400、意大利 85、保加利亚 291、越南 109）</td>
+            <td>按中国原属局口径，改按补充费 <b>100 CHF / 方</b></td>
+            <td>议定书第 9 条之六；商标局单独规费名单未列这些国家</td>
+          </tr>
+          <tr>
+            <td><b>印度尼西亚</b></td>
+            <td>商标局 2026-10-17 版表：每类 91 CHF</td>
+            <td>采用 WIPO 2026-10-24 起生效的 <b>125 CHF / 类</b>（续展 157），并在明细中提示</td>
+            <td><a href="https://www.wipo.int/documents/d/madrid-system/information-notices-en-2026-madrid_2026_38_e.pdf" target="_blank" rel="noopener">WIPO 第 38/2026 号信息通知</a></td>
+          </tr>
+          <tr>
+            <td><b>叙利亚</b></td>
+            <td>商标局表：每类 215 CHF</td>
+            <td>采用 WIPO 2026-12-05 起生效的 <b>199 CHF / 类</b></td>
+            <td><a href="https://www.wipo.int/documents/d/madrid-system/information-notices-en-2026-madrid_2026_44_sy_indfee_e.pdf" target="_blank" rel="noopener">WIPO 第 44/2026 号信息通知</a></td>
+          </tr>
+          <tr>
+            <td><b>续展费率</b></td>
+            <td>部分计算器直接用新申请单独规费估算续展</td>
+            <td>续展单列：美国 460→249、瑞士 400→500、泰国 360→450、土耳其按 127+11/类</td>
+            <td>WIPO 单独规费表“Renewal”栏</td>
+          </tr>
+          <tr>
+            <td><b>后期指定</b></td>
+            <td>容易误加“超 3 类附加费”</td>
+            <td>只计 300 CHF 基础费 + 各方费用，<b>不收附加费</b></td>
+            <td>WIPO 费用表第 5 项；商标局收费标准第二条</td>
+          </tr>
+          <tr>
+            <td><b>代理报价</b></td>
+            <td>常把官费与服务费打包，或按“类似群 / 商品项”报价</td>
+            <td>只算官费；马德里按尼斯类计，不按类似群或 10 个商品项计</td>
+            <td>WIPO 费用表；商标局收费标准</td>
+          </tr>
+          <tr>
+            <td><b>2027 年即将调整</b></td>
+            <td>部分工具未提示</td>
+            <td>加拿大、哥伦比亚 2027-01-01 起上调，本站仍按现行费率并标注</td>
+            <td><a href="https://www.wipo.int/documents/d/madrid-system/information-notices-en-2026-madrid_2026_41_e.pdf" target="_blank" rel="noopener">WIPO 第 41/2026 号</a>、<a href="https://www.wipo.int/documents/d/madrid-system/information-notices-en-2026-madrid_2026_45_e.pdf" target="_blank" rel="noopener">第 45/2026 号信息通知</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="diff-note">
+      <div>
+        <h3>WIPO eMadrid 官方计算器</h3>
+        <p>以瑞郎计、按原属局规则逐方计算，是最权威的核对工具。本站与其口径一致，并补充人民币折算、续展 / 后期指定 / 宽展期，以及逐项中文说明。</p>
+      </div>
+      <div>
+        <h3>中文同类工具（如“马德里商标官费计算”）</h3>
+        <p>通常覆盖 100 多个缔约方、支持新申请与方案对比。本站的差异在于把续展、后期指定、宽展期、两约关系（第 9 条之六）与人民币折算放在同一套计算里，并公开每个数字的来源与日期。</p>
+      </div>
+      <div>
+        <h3>代理机构报价页</h3>
+        <p>报价多含服务费、翻译费与驳回答复预付款，不能直接与官费比较。本站只计算 WIPO / 商标局收取的官费，便于你先确定“硬成本”。</p>
+      </div>
+      <div>
+        <h3>关于“类似类”</h3>
+        <p>马德里官费只认尼斯分类的“类”。同一类下选多少个类似群、多少个商品项目，不影响官费；这与国内申请“每类 10 个商品、超项加收”是两套规则。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section wrap" id="faq">
+    <div class="section-head">
+      <h2>常见问题</h2>
+      <p>计价中最容易踩坑的 12 个点</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>为什么指定美国 3 个类和 1 个类，价格差这么多？</summary>
+        <div class="a"><p>美国按“每类 460 CHF”收取单独规费，3 个类就是 1,380 CHF，不存在“前 3 类打包价”。这与按补充费计费的国家不同：后者 1–3 类都只收 100 CHF / 方，第 4 类起才加 100 CHF / 类。</p></div>
+      </details>
+      <details>
+        <summary>为什么有的国家超过 3 类不加钱？</summary>
+        <div class="a"><p>如果你指定的全部缔约方都按单独规费计费，WIPO 不再收取附加注册费（费用表第 2.2 项的例外）。但单独规费本身可能按类递增，例如日本首类 221、每增类 208 CHF，所以总价仍会随类别数上升。</p></div>
+      </details>
+      <details>
+        <summary>后期指定为什么没有附加注册费？</summary>
+        <div class="a"><p>WIPO 费用表第 5 项只列了基础费 300 CHF、补充费 100 CHF / 方和单独规费，没有“超 3 类附加费”这一项。后期指定是在既有国际注册上扩大地域范围，类别已由原注册确定，因此不按类别加收。</p></div>
+      </details>
+      <details>
+        <summary>续展费用为什么和新申请不一样？</summary>
+        <div class="a"><p>续展的基础费固定为 653 CHF（不区分黑白 / 彩色），补充费仍为 100 CHF / 方；但各缔约方的续展单独规费是单独公布的，可能高于或低于新申请。例如美国 460→249、瑞士 400→500、泰国 360→450、土耳其改为前 2 类 127 + 11 / 类。</p></div>
+      </details>
+      <details>
+        <summary>瑞士、意大利为什么只按 100 瑞郎计？</summary>
+        <div class="a"><p>这两个国家与中国同为《马德里协定》和《议定书》缔约方。依议定书第 9 条之六，它们依第 8 条第(7)款作出的单独规费声明，在与中国的关系中不产生效力，因此改按补充费 100 CHF / 方计。德国、法国、西班牙等同样适用。</p></div>
+      </details>
+      <details>
+        <summary>人民币金额怎么来的？可以改吗？</summary>
+        <div class="a"><p>默认按 1 CHF = 7.7756 CNY 估算，来源是中国银行 2026-12-13 的瑞士法郎卖出价。你可以在“汇率”一栏直接修改。商标局实际按收文日中国银行零点卖出价折算并出具《缴费通知书》，最终金额以通知书为准。</p></div>
+      </details>
+      <details>
+        <summary>官费之外还有哪些费用？</summary>
+        <div class="a"><p>常见的有：代理服务费、外文翻译 / 商品整理费、指定国临时驳回的当地代理答复费、公证认证费、银行汇款手续费。商标局自 2011-02-01 起不再收取马德里申请及后续业务手续费；若你尚无中国基础商标，还需另缴国内商标申请官费（电子申请 270 元 / 类）。本站只计算马德里官费。</p></div>
+      </details>
+      <details>
+        <summary>费率按哪一天确定？</summary>
+        <div class="a"><p>以原属局（商标局）收到国际申请的日期为准，前提是 WIPO 在该日起两个月内收到申请；逾期则按 WIPO 实际收到日适用。后期指定、续展也各有对应的费率适用日。跨越调价日提交时，建议按最新通知重新核对。</p></div>
+      </details>
+      <details>
+        <summary>马德里注册有效期多久？</summary>
+        <div class="a"><p>国际注册每 10 年一期，自注册日起算。到期前可续展，续展一次再保 10 年；逾期有 6 个月宽展期，需加收 326.5 CHF（基础费的 50%）。</p></div>
+      </details>
+      <details>
+        <summary>集体商标、证明商标怎么算？</summary>
+        <div class="a"><p>本工具按普通商标计算。部分缔约方对集体商标、证明商标收取更高的单独规费，例如中国（661 / 331）、欧盟（1,346 / 48 / 144）、巴林（1,625 / 类）、沙特（1,719 / 类）。如属此类，请在 WIPO 单独规费表中核对括号内金额。</p></div>
+      </details>
+      <details>
+        <summary>为什么列表里没有中国？</summary>
+        <div class="a"><p>中国是原属局。马德里国际申请必须通过原属局提交，不能把中国本身作为指定缔约方；如需在中国获得保护，应另行办理国内商标注册。</p></div>
+      </details>
+      <details>
+        <summary>“类似群”“10 个商品”要不要算进去？</summary>
+        <div class="a"><p>不用。马德里官费按尼斯分类的“类”计，不按类似群、商品项目数量计。国内申请“每类限 10 个商品、超出每个加收”的规则不适用于马德里官费；代理机构若按商品项报价，那是服务费口径，不是官费。</p></div>
+      </details>
+    </div>
+
+    <div class="disclaimer">
+      <b>免责说明：</b>本站为费用估算工具，不构成法律意见或商标代理服务承诺。费率来自 WIPO 与商标局公开资料，数据截至 2026-12-13；如官方调整费率、汇率或缴费规则，以商标局《缴费通知书》及 WIPO 最新信息通知为准。指定欧盟、非洲知识产权组织、比荷卢时按 1 个缔约方计费，分别覆盖其成员国。
+    </div>
+
+    <footer class="site-foot">
+      <span>马德里商标费用计算器 · 官方口径，逐项可查</span>
+      <span>数据版本 2026-12-13 · 费率来源 WIPO / 国家知识产权局商标局</span>
+    </footer>
+  </section>
+</main>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
